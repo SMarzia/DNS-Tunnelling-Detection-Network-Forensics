@@ -1,4 +1,4 @@
-# DNS Tunnelling Detection & Network Forensics — Wireshark
+# DNS Tunnelling Detection & Network Forensics
 
 A packet-level DNS investigation using Wireshark and TShark to identify DNS tunnelling indicators in a controlled PCAP exercise.
 
