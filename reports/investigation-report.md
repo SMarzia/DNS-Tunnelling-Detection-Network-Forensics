@@ -1,4 +1,4 @@
-# DNS Tunnelling Detection & Potential Data Exfiltration Investigation
+# DNS Tunnelling Detection & Network Forensics
 
 ## 1. Executive Summary
 
