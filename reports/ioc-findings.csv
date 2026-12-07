@@ -1,0 +1,9 @@
+Indicator_Type,Indicator_Value,Context_or_Evidence,Assessment,Confidence,Notes
+Domain,datasync-cdn.net,Repeated DNS queries under up.datasync-cdn.net; visible in Wireshark domain filter and TShark query output,Suspicious lab-domain indicator,High,Treat as an IOC for this controlled exercise; do not imply this is a real-world malicious domain.
+Subdomain pattern,*.up.datasync-cdn.net,"Long, high-entropy-looking labels followed by sequence-like labels such as 0000, 0001, 0002 and later values",Consistent with DNS tunnelling-style encoding,High,Pattern-based indicator; preserve complete queried FQDNs in dns-query-details.txt.
+Example FQDN,bv3reqe75xd7kxkqghoacapc6xyjlc2oup2urexhdlocze5stuf5axmstp.0029.up.datasync-cdn.net,Wireshark packet 89; TXT query; DNS name length 83; label count 5,Suspicious encoded-looking DNS query,High,Exact example transcribed from the supplied screenshot.
+Client IPv4,10.0.5.23,Observed as source of DNS queries,Internal client in lab capture,High,RFC1918 private address; not a public attacker IP.
+DNS resolver IPv4,10.0.5.1,Observed as destination of queries and source of DNS responses,Internal DNS resolver in lab capture,High,RFC1918 private address; not a public attacker IP.
+DNS query type,TXT (16),TShark count screenshot: 48 queries of type 16,Relevant tunnelling carrier pattern,High,TXT use alone is not malicious; assess with the long encoded-looking labels and frequency.
+DNS query type,A (1),TShark count screenshot: 4 queries of type 1,Likely baseline/ordinary lookups,High,"The query list includes www.google.com, cdn.jsdelivr.net and outlook.office365.com."
+DNS response code,NOERROR (0),TShark response-code count screenshot: 52 responses with code 0,Successful DNS responses observed,High,NOERROR does not prove data exfiltration.

@@ -1,0 +1,25 @@
+
+# Original packet captures
+pcap/*.pcap
+pcap/*.pcapng
+
+# Temporary and backup files
+*.tmp
+*.bak
+*~
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Python cache (if used later)
+__pycache__/
+*.pyc
+
+# Editor and IDE settings
+.vscode/
+.idea/
+
+# Temporary analysis exports
+*.log
+pcap/*.pcap
